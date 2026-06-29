@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Violation Generator — @deomakanikaentebbe</title>
+  <meta name="description" content="Generate unique violation-targeted report texts to get the fake mechanic scammer @deomakanikaentebbe banned from TikTok. Target fraud, impersonation, external links, or retaliation.">
+
+  <meta property="og:title" content="Violation Generator — @deomakanikaentebbe">
+  <meta property="og:description" content="Generate unique violation-targeted report texts for TikTok scammer @deomakanikaentebbe.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚠️</text></svg>\">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- URGENT BANNER -->
+  <div class="urgent-banner">
+    <span>⚠️ SCAM ALERT — @deomakanikaentebbe — FAKE MECHANIC SCAM</span>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚠️</div>
+        <span>Scam</span>Alert
+      </a>
+      <button class="mobile-toggle" id="navToggle" aria-label="Menu">☰</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="report.html" class="active">Take Action</a>
+        <a href="submit.html">Submit Story</a>
+        <a href="testimonials.html">Stories</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h1 class="section-title">🚀 Violation Generator: @deomakanikaentebbe</h1>
+      <p class="section-subtitle">
+        Solo tool. Pick a violation category that matches what this account is doing, then generate unique report texts targeting that specific trigger. TikTok's AI auto-detects and enforces these violation types.
+      </p>
+
+      <!-- VIOLATION CATEGORY SELECTOR -->
+      <div class="toolkit-card" id="catSelector">
+        <h3>🎯 Select Violation Type to Target</h3>
+        <p style="color: var(--color-text-muted); font-size: 0.9rem;">Each category targets a specific TikTok AI enforcement trigger. Pick the one that matches the evidence you have.</p>
+
+        <div style="display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap;">
+          <button class="cat-btn btn btn-primary btn-small active" data-cat="fraud" style="background: #e74c3c; border-color: #e74c3c;">
+            💰 Fraud / Scam
+          </button>
+          <button class="cat-btn btn btn-secondary btn-small" data-cat="impersonation" style="border-color: #f39c12; color: #f39c12;">
+            🎭 Impersonation
+          </button>
+          <button class="cat-btn btn btn-secondary btn-small" data-cat="external" style="border-color: #3498db; color: #3498db;">
+            🔗 External Links / WhatsApp
+          </button>
+          <button class="cat-btn btn btn-secondary btn-small" data-cat="retaliation" style="border-color: #9b59b6; color: #9b59b6;">
+            ⚔️ Retaliation / Account Deletion
+          </button>
+          <button class="cat-btn btn btn-secondary btn-small" data-cat="mixed" style="border-color: #27ae60; color: #27ae60;">
+            🔀 Mixed Violations
+          </button>
+        </div>
+      </div>
+
+      <!-- TEXT GENERATOR -->
+      <div class="toolkit-card" style="border-left: 4px solid #27ae60;" id="textGenSection">
+        <h3>🤖 Text Generator</h3>
+        <p>Generates a <strong>unique</strong> report text targeting the selected violation category. Each click produces different wording so TikTok's AI sees each as a distinct report from a different person.</p>
+
+        <div class="alert-banner">
+          <div class="alert-icon">⚡</div>
+          <div class="alert-text">
+            <strong>How this works:</strong> TikTok's AI auto-detects specific violation patterns. By targeting a specific category, each text describes violations that TikTok's automated systems are programmed to enforce. Every text is structurally unique — no duplicate detection possible.
+          </div>
+        </div>
+
+        <!-- SINGLE GENERATOR -->
+        <div id="textGenBox" style="background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 20px; margin: 16px 0;">
+          <div id="generatedText" style="min-height: 100px; line-height: 1.8; font-size: 0.92rem; color: #ccc; white-space: pre-wrap;">
+            Select a violation category and generate your unique report text.
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-small" onclick="generateReportText()">🎲 Generate</button>
+            <button class="btn btn-secondary btn-small" onclick="copyGeneratedText()">📋 Copy</button>
+          </div>
+        </div>
+
+        <!-- BULK GENERATOR -->
+        <div style="background: rgba(39, 174, 96, 0.1); border: 1px solid rgba(39, 174, 96, 0.25); border-radius: 8px; padding: 16px; margin: 16px 0;">
+          <strong>⚡ Bulk Mode — Generate 20-100 Unique Texts at Once</strong>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: 4px;">All texts target the selected violation category. No two texts are identical. Copy and submit each one via the TikTok app.</p>
+
+          <div style="display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; align-items: center;">
+            <label for="bulkCount" style="font-size: 0.9rem; color: var(--color-text-muted);">Count:</label>
+            <input type="number" id="bulkCount" value="20" min="5" max="100" style="width: 70px; padding: 8px 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 6px; color: var(--color-text); font-size: 0.9rem;">
+            <button class="btn btn-primary btn-small" onclick="generateBulkTexts()">⚡ Generate Batch</button>
+          </div>
+
+          <div id="bulkOutput" style="display: none;">
+            <div style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+              <span id="bulkCountDisplay" style="color: var(--color-accent); font-weight: 600; font-size: 0.9rem;"></span>
+              <button class="btn btn-secondary btn-small" onclick="copyAllBulkTexts()">📋 Copy All</button>
+              <button class="btn btn-secondary btn-small" onclick="regenerateBulk()">🔄 Regenerate</button>
+            </div>
+            <div id="bulkTextList" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 16px; max-height: 500px; overflow-y: auto; font-size: 0.85rem; line-height: 1.6;">
+            </div>
+            <p style="color: var(--color-text-muted); font-size: 0.8rem; margin-top: 8px;">
+              Copy one text at a time, submit it on TikTok, then move to the next. Every text is unique.
+            </p>
+          </div>
+        </div>
+
+        <div style="background: rgba(39, 174, 96, 0.1); border: 1px solid rgba(39, 174, 96, 0.25); border-radius: 8px; padding: 16px; margin-top: 12px;">
+          <strong>📱 How to use:</strong>
+          <ol style="margin-top: 6px;">
+            <li><strong>Pick a violation category</strong> above that matches what this account is doing</li>
+            <li>Click <strong>Generate</strong> for a single text, or <strong>Generate Batch</strong> for many at once</li>
+            <li>Open the TikTok app and go to <strong>@deomakanikaentebbe</strong>'s profile</li>
+            <li>Tap Share → Report → Report Account → choose the matching category</li>
+            <li>Paste the text from the generator and submit</li>
+            <li>Use a <strong>different text each time</strong> — they're all unique so TikTok sees each as a separate valid report</li>
+            <li><strong>Important:</strong> Space out submissions or use different accounts — TikTok tracks submission patterns</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- DIRECT TIKTOK REPORT LINK -->
+      <div class="toolkit-card" style="border-left: 4px solid #333; text-align: center;">
+        <h3>📱 TikTok Profile</h3>
+        <p>Open the account directly in TikTok:</p>
+        <a href="https://www.tiktok.com/@deomakanikaentebbe" target="_blank" class="btn btn-primary" style="margin-top: 8px;">
+          🔗 Open @deomakanikaentebbe
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SHARE -->
+  <div id="share" class="share-section">
+    <p><strong>Share this page. The more people who follow these steps, the faster this account falls.</strong></p>
+    <div class="share-buttons">
+      <a href="#" class="share-btn whatsapp" onclick="shareWhatsApp()">📱 WhatsApp</a>
+      <a href="#" class="share-btn twitter" onclick="shareTwitter()">🐦 X / Twitter</a>
+      <a href="#" class="share-btn facebook" onclick="shareFacebook()">📘 Facebook</a>
+      <button class="share-btn copy-link" onclick="copyPageLink()">🔗 Copy Link</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="submit.html">Submit Story</a>
+      <a href="testimonials.html">Victim Stories</a>
+      <a href="about.html">About</a>
+    </div>
+    <p>⚠️ Community-driven campaign. Not affiliated with TikTok.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
