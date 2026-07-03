@@ -62,7 +62,7 @@ function showToast(msg) {
   toast.className = "toast-msg";
   toast.textContent = msg;
   toast.style.cssText =
-    "position:fixed;bottom:24px;left:50%;transform:translateX(-50%);" +
+    "position:fixed;bottom:80px;left:50%;transform:translateX(-50%);" +
     "background:#242424;color:#e8e8e8;padding:12px 24px;border-radius:8px;" +
     "border:1px solid #333;font-size:0.9rem;z-index:9999;" +
     "box-shadow:0 4px 20px rgba(0,0,0,0.4);" +
@@ -84,9 +84,33 @@ function showToast(msg) {
   document.head.appendChild(style);
 })();
 
+// ---- SCROLL TO TOP ----
+
+function setupScrollTop() {
+  var btn = document.getElementById("scrollTop");
+  if (!btn) return;
+
+  var handleScroll = function () {
+    if (window.scrollY > 400) {
+      btn.classList.add("visible");
+    } else {
+      btn.classList.remove("visible");
+    }
+  };
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Check initial scroll position
+  handleScroll();
+}
+
 // ---- MOBILE NAV TOGGLE ----
 
-document.addEventListener("DOMContentLoaded", function () {
+function setupMobileNav() {
   var nav = document.querySelector("nav");
   var toggle = document.getElementById("navToggle");
 
@@ -105,7 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
-});
+}
 
 // ============================================
 // AUTO REPORT TEXT GENERATOR — VIOLATION-TARGETED
@@ -256,8 +280,9 @@ function escapeHtml(str) {
 }
 
 // Category button handler
-document.addEventListener("DOMContentLoaded", function () {
+function setupCategoryButtons() {
   var catBtns = document.querySelectorAll(".cat-btn");
+  if (catBtns.length === 0) return;
   for (var i = 0; i < catBtns.length; i++) {
     catBtns[i].addEventListener("click", function () {
       // Remove active from all
@@ -269,7 +294,7 @@ document.addEventListener("DOMContentLoaded", function () {
       generateReportText();
     });
   }
-});
+}
 
 // ============================================
 // VIOLATION-TARGETED TEXT GENERATOR
@@ -510,32 +535,6 @@ function generateSingleText(category) {
 }
 
 
-
-function copySurgeMsg() {
-  var msgDiv = document.getElementById("surgeMsg");
-  if (!msgDiv) return;
-  // Get text directly from the div (surgeUrl span already has the URL)
-  var text = msgDiv.textContent.trim();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function () {
-      showToast("✅ WhatsApp message copied!");
-    }).catch(function () {
-      fallbackCopy(text);
-    });
-  } else {
-    fallbackCopy(text);
-  }
-}
-
-// Auto-update the surge link on page load
-(function() {
-  var el = document.getElementById("surgeUrl");
-  if (el) {
-    var url = window.location.protocol + "//" + window.location.host + window.location.pathname.replace(/\/[^/]*\.html$/, "/");
-    el.textContent = url;
-  }
-})();
-
 // ---- FORM HANDLING ----
 // NOTE: To make the form actually submit, you need a form backend.
 // Option 1: Formspree (free) — https://formspree.io
@@ -548,7 +547,7 @@ function copySurgeMsg() {
 
 var FORM_ENDPOINT = ""; // ← Replace with your form backend URL
 
-document.addEventListener("DOMContentLoaded", function () {
+function setupForm() {
   var form = document.getElementById("submitStoryForm");
   if (!form) return;
 
@@ -570,7 +569,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
 
-      // Show a message directing user to email their submission
+      // Save story to localStorage if user opted for public sharing
+      if (data.share_publicly === "yes" && data.story && data.story.trim()) {
+        saveStoryToLocal(data);
+      }
+
+      // Show success message
       var formEl = document.getElementById("submitStoryForm");
       var successEl = document.getElementById("formSuccess");
 
@@ -578,7 +582,7 @@ document.addEventListener("DOMContentLoaded", function () {
         formEl.style.display = "none";
         successEl.style.display = "block";
 
-        // Also show a fallback note about email
+        // Show a fallback note about email
         var emailNote = document.createElement("div");
         emailNote.style.cssText =
           "margin-top:16px;padding:16px;background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.25);border-radius:8px;font-size:0.9rem;color:#ccc;";
@@ -620,6 +624,10 @@ document.addEventListener("DOMContentLoaded", function () {
     })
       .then(function (res) {
         if (res.ok) {
+          // Also save to localStorage if publicly shared
+          if (data.share_publicly === "yes" && data.story && data.story.trim()) {
+            saveStoryToLocal(data);
+          }
           form.style.display = "none";
           document.getElementById("formSuccess").style.display = "block";
         } else {
@@ -632,10 +640,117 @@ document.addEventListener("DOMContentLoaded", function () {
         showToast("❌ Something went wrong. Please try again or email us.");
       });
   });
-});
+}
 
-// ---- TESTIMONIALS LOADING (for future backend integration) ----
-// When you have a backend, you can load and display stories here.
-// For now, testimonials are manually curated or submitted via email.
+// ---- MEDIA OUTREACH TEMPLATE COPY ----
+
+function copyTemplate(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  // Get text content, preserving structure but trimming extra whitespace
+  var text = el.textContent.trim();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      showToast("✅ Template copied to clipboard!");
+    }).catch(function () {
+      fallbackCopy(text);
+      showToast("✅ Template copied!");
+    });
+  } else {
+    fallbackCopy(text);
+    showToast("✅ Template copied!");
+  }
+}
+
+function showJournalistSearchHelp() {
+  var guide = document.getElementById("reporter-guide");
+  if (!guide) return;
+  var isVisible = guide.style.display !== "none";
+  guide.style.display = isVisible ? "none" : "block";
+  if (!isVisible) {
+    guide.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+// ---- TESTIMONIALS: Save/Load from localStorage ----
+
+function saveStoryToLocal(data) {
+  var stories;
+  try {
+    stories = JSON.parse(localStorage.getItem("scamAlertStories") || "[]");
+  } catch (e) {
+    stories = [];
+  }
+  stories.push({
+    id: Date.now(),
+    name: data.name || "Anonymous",
+    location: data.location || "",
+    amount: data.amount || "",
+    story: data.story,
+    evidence: data.evidence || "",
+    date: new Date().toLocaleDateString()
+  });
+  localStorage.setItem("scamAlertStories", JSON.stringify(stories));
+}
+
+function loadTestimonials() {
+  var grid = document.getElementById("testimonialGrid");
+  var placeholder = document.getElementById("placeholderMsg");
+  if (!grid) return;
+
+  var stories;
+  try {
+    stories = JSON.parse(localStorage.getItem("scamAlertStories") || "[]");
+  } catch (e) {
+    stories = [];
+  }
+
+  // Hide placeholder if we have stories
+  if (placeholder) {
+    placeholder.style.display = stories.length > 0 ? "none" : "block";
+  }
+
+  // Remove any existing testimonial cards (keep placeholder)
+  var cards = grid.querySelectorAll(".testimonial-card");
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].remove();
+  }
+
+  // Render each story
+  for (var i = 0; i < stories.length; i++) {
+    var s = stories[i];
+    var card = document.createElement("div");
+    card.className = "testimonial-card";
+
+    var metaParts = [];
+    if (s.name) metaParts.push(s.name);
+    if (s.location) metaParts.push(s.location);
+    if (s.amount) metaParts.push("Lost: " + s.amount);
+    if (s.date) metaParts.push(s.date);
+
+    card.innerHTML =
+      "<div class=\"quote\">" + escapeHtml(s.story) + "</div>" +
+      "<div class=\"author\">" +
+        escapeHtml(metaParts.join(" \u00B7 ")) +
+        " <span class=\"tag\">Shared Story</span>" +
+      "</div>";
+
+    grid.appendChild(card);
+  }
+}
+
+// ---- SINGLE DOMContentLoaded INIT ----
+
+document.addEventListener("DOMContentLoaded", function () {
+  setupMobileNav();
+  setupScrollTop();
+  setupCategoryButtons();
+  setupForm();
+
+  // Auto-load testimonials on testimonials page
+  if (document.getElementById("testimonialGrid")) {
+    loadTestimonials();
+  }
+});
 
 console.log("⚠️ Scam Alert Hub loaded — @deomakanikaentebbe");

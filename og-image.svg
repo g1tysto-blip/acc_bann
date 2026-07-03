@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f0f"/>
+      <stop offset="100%" style="stop-color:#1a1a1a"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#e74c3c"/>
+      <stop offset="100%" style="stop-color:#c0392b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Top warning bar -->
+  <rect width="1200" height="12" fill="url(#bar)"/>
+  <!-- Warning icon -->
+  <text x="80" y="180" font-size="80" font-family="sans-serif">⚠️</text>
+  <!-- Headline -->
+  <text x="80" y="270" font-size="52" font-weight="800" fill="#e8e8e8" font-family="sans-serif">SCAM ALERT</text>
+  <text x="80" y="340" font-size="42" font-weight="700" fill="#e74c3c" font-family="sans-serif">@deomakanikaentebbe</text>
+  <text x="80" y="400" font-size="32" font-weight="500" fill="#999" font-family="sans-serif">Fake Mechanic Scam on TikTok</text>
+  <!-- Subtitle -->
+  <text x="80" y="460" font-size="22" fill="#666" font-family="sans-serif">Victims lose money. Speakers get silenced. Help shut it down.</text>
+  <!-- Bottom warning bar -->
+  <rect y="618" width="1200" height="12" fill="url(#bar)"/>
+</svg>
